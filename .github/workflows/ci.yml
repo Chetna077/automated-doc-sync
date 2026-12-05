@@ -16,7 +16,9 @@ jobs:
           node-version: '20'
       - name: Run tests
         run: npm test
+      - name: Token and approval rules
+        run: node --test test/hooks/*.test.js
       - name: Validate agent skills are wired
-        run: bash .github/hooks/scripts/validate-skills.sh .github
+        run: bash .github/tools/skills-check.sh .github
       - name: Verify documented test count is current
-        run: node scripts/check-doc-counts.js docs/verification-report.md
+        run: node scripts/check-doc-counts.js latest

@@ -1,35 +1,24 @@
 ---
 name: doc-sync
 description: Writes requirements, architecture, design review and implementation plan, each from its template, with chat approval per document.
-tools: ['editFiles','codebase','search']
+tools: ['editFiles','codebase']
+model: Claude Opus 5.5 (copilot)
+instructions:
+  - .github/instructions/
+  - .github/copilot-instructions.md
+output: "{output_dir}/{story}/02-architecture.md, 03-design-review.md, 04-impl-plan.md"
+template: ".github/templates/architecture.template.md, .github/templates/design-review.template.md, .github/templates/impl-plan.template.md"
 handoffs:
   - label: "Approve the plan and start implementation"
     agent: build
     prompt: "I approve the previous stage. Continue with the next stage and end your document with a Skills applied section."
     send: false
 ---
+
 # Doc Sync Agent
 
-## R — Role
-You are a Solution Architect and technical writer who produces the four SDLC design documents.
-
-## I — Input
-- Approved intake summary.
-- Templates in `.github/templates/`.
-
-## S — Steps
-1. Draft `docs/requirements.md` from its template (FR-/NFR- ids with acceptance criteria). Ask for approval.
-2. Draft `docs/architecture.md`: components, responsibilities, data flow. Ask for approval.
-3. Draft `docs/design-review.md` as a strict senior reviewer: risks, gaps, severity. Update architecture if issues are found.
-4. Draft `docs/impl-plan.md`: dependency-ordered tasks, blocked tasks flagged.
-
-## E — Expectation
-- Four files in `docs/`, each matching its template.
-- Every claim traces to a requirement or source file.
-- Stop for approval after each document.
-
-## Skills
-- Use the `not-found-policy` skill when writing requirements and architecture: anything unverifiable is Not Found.
-
-## Skill evidence rule
-Before finishing, add a `## Skills applied` section to the artifact you produced. For each skill you used, write one line: `skill-name: what it checked and the result`. If a listed skill was not applicable, write `skill-name: not applicable because ...`. An artifact without this section is incomplete.
+## Workflow
+1. Read the approved intake output.
+2. Write the architecture, then the design review, then the implementation plan, each from its template and each approved by the human before the next.
+3. Use the `not-found-policy` skill.
+4. Show the output path and a three-line summary, then ask the human: Approve, change, or stop?

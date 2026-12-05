@@ -47,7 +47,7 @@ function formatKeyValueList(obj, separator) {
 }
 
 // One entry per placeholder. Deliberately explicit and repetitive — see
-// docs/architecture.md for why this isn't a generic reflection-based
+// output/SCRUM-1/02-architecture.md for why this isn't a generic reflection-based
 // lookup. A rule that finds nothing returns null, which mapFacts turns
 // into an absent key so renderTemplate falls back to "Not Found".
 const RULES = {

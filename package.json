@@ -8,6 +8,8 @@
   },
   "scripts": {
     "test": "node --test test/*.test.js",
+    "config": "node scripts/effective-config.js",
+    "verify": "bash .github/tools/skills-check.sh .github && node scripts/check-doc-counts.js latest",
     "sync:self": "node src/index.js . templates/technical-app-manifest.md TECHNICAL_PROFILE.md"
   },
   "engines": {

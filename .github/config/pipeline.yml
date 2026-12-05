@@ -1,0 +1,13 @@
+# The pipeline definition: only the order and the gate. Nothing else is hard-coded in the prompt or the agents.
+# Each agent's header names its own tools, model, instructions, output document and template.
+# The /run-pipeline prompt and the conductor agent read this file. Add, remove or reorder a stage here.
+# The last stage, report, writes 08-execution-report.md (the index of output/<JIRA-ID>/) and shows it at the end.
+stages:
+  - intake
+  - doc-sync
+  - build
+  - review
+  - verify
+  - publish
+  - report
+gate: "After each stage the agent shows the output path and a three-line summary and asks: Approve, change, or stop?"

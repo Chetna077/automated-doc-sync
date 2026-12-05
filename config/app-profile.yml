@@ -1,4 +1,5 @@
 # Single source of truth for app facts. Agents read this file; they never scan source to guess.
+# Commands can be anything (unit, build, self-sync, ...). Agents and prompts refer to these keys; they never hard-code them.
 app:
   name: automated-doc-sync
   description: CLI that fills {{Placeholder}} templates from real repo facts; unverifiable values become "Not Found".
@@ -6,7 +7,9 @@ app:
   runtime_dependencies: none
 commands:
   install: "none (zero dependencies)"
-  test: "npm test"
+  test: "npm test"            # unit, integration and CLI tests
+  unit: "npm test"
+  audit: "npm audit"          # dependency safety check (needs a lockfile)
   self_sync: "npm run sync:self"
   run: "node src/index.js <repoPath> <templatePath> <outputPath> [--json]"
 modules:
@@ -18,9 +21,14 @@ github:
   repo: https://github.com/Chetna077/automated-doc-sync
   main_branch: main
   feature_branch: feature/automated-doc-sync-mvp
+  auth: "GitHub MCP token prompted by VS Code (a Personal Access Token, PAT: an authorization key with repo scope). Never written to a file."
 jira:
   site: https://chetnadeshwal24.atlassian.net
-  project_key: SCRUM
+  default_issue_type: Task    # /create-story uses it when TYPE is not given
+  project_key: SCRUM          # /run-pipeline takes <project_key>-<number>
+  auth: "Sign in through the Atlassian MCP (OAuth in the browser). No key is stored."
 confluence:
   site: https://chetnadeshwal24.atlassian.net/wiki
-docs_dir: docs
+  auth: "Same Atlassian MCP sign-in as Jira."
+source_dirs: [src]         # the code the documents describe; the after hook warns when it is newer than output_dir
+output_dir: output          # each stage writes output/<JIRA-ID>/NN-name.md
