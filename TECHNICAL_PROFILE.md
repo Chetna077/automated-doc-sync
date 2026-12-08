@@ -21,7 +21,7 @@
 ## 4. Technical Configuration
 
 - **Build Tool:** Not Found
-- **npm Scripts:** test: node --test test/*.test.js, sync:self: node src/index.js . templates/technical-app-manifest.md TECHNICAL_PROFILE.md
+- **npm Scripts:** test: node --test test/*.test.js, config: node scripts/effective-config.js, verify: bash .github/tools/skills-check.sh .github && node scripts/check-doc-counts.js latest, sync:self: node src/index.js . templates/technical-app-manifest.md TECHNICAL_PROFILE.md
 
 ## 5. Quality & Compliance
 
@@ -35,4 +35,4 @@
 ## 7. Deployment Status
 
 - **Version:** 1.0.0
-- **Last Synced:** 2026-11-02
+- **Last Synced:** 2026-12-08
