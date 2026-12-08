@@ -1,25 +1,35 @@
-# <STORY-ID>: <title>
+Jira: <JIRA-ID> (<jira.site>/browse/<JIRA-ID>)
+
+Model: <model from the agent header>
+
+# <JIRA-ID>: <title>
+
+**Status:** <draft or opened, with the pull request URL when it exists>
 
 ## Summary
-2–3 sentences: what was built and why.
+<two or three sentences: what was built and why>
 
-## Changes Made
-- `path/to/file` — reason
+## Changes made
+| File | Change |
+|---|---|
+| <path> | <what and why> |
 
-## Test Evidence
-```
-<paste real `npm test` output>
-```
-Full log: `docs/verification-report.md`
+## Test evidence
+<real result of commands.test from app-profile.yml>
 
-## Known Limitations
-- Anything `Not Found` or out of scope
+## Known limitations
+- <anything Not Found, undecided or out of scope, with the document that lists it>
 
-## Reviewer Checklist
-- [ ] `npm test` passes locally
+## Changelog entry
+<one line>
+
+## Reviewer checklist
+- [ ] the `commands.test` command from app-profile.yml passes
 - [ ] No secrets in the diff
-- [ ] Docs in `docs/` match the code
-- [ ] Not Found cases covered by tests
+- [ ] `output/<JIRA-ID>/` matches the code
+
+## Tools used
+<tool names, one line>
 
 ## Skills applied
-- skill-name: what it checked and the result
+<skill: what it checked and the result>
